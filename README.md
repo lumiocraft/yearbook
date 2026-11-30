@@ -2,11 +2,13 @@
 
 # Lumio GitWrapped
 
+[![CI](https://github.com/lumiocraft/lumio-gitwrapped/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-gitwrapped/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-gitwrapped)](https://github.com/lumiocraft/lumio-gitwrapped/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Your year in code, as a shareable story card. Reads your local git history, shows your persona (Night Owl? Early Bird?), your longest streak, when you ship and what you touch most. Offline: nothing is uploaded, no account, no token. Windows, macOS, Linux. Free and open source (MIT).
 
 ```
 lumio-gitwrapped --year 2026 --svg wrapped.svg path/to/repo
-lumio-gitwrapped --author "ahmed" --json
+lumio-gitwrapped --author "Alex" --json
 ```
 
 The card is a 1080x1920 SVG (story size, 9:16). Open it in a browser and screenshot it, or convert it with any SVG tool. It has no external fonts or images, so it renders the same everywhere.
@@ -47,3 +49,14 @@ Go 1.22 or newer: `go test ./... && go build .` Pure Go, no cgo.
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+## Verify your download
+
+Each release includes `SHA256SUMS.txt`. Check your ZIP before running it:
+
+```
+# Linux / macOS
+sha256sum -c SHA256SUMS.txt --ignore-missing
+# Windows PowerShell
+Get-FileHash .\<zip-name>.zip -Algorithm SHA256
+```

@@ -8,7 +8,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/botyoiu852/lumio-gitwrapped/internal/wrapped"
+	"github.com/lumiocraft/lumio-gitwrapped/internal/wrapped"
 )
 
 var version = "1.0.0"

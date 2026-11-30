@@ -11,6 +11,16 @@ lumio-gitwrapped --author "ahmed" --json
 
 The card is a 1080x1920 SVG (story size, 9:16). Open it in a browser and screenshot it, or convert it with any SVG tool. It has no external fonts or images, so it renders the same everywhere.
 
+## Real output
+
+Run on a sample repository with 580 commits made at varied hours (generated for this screenshot):
+
+![Terminal output](assets/output.png)
+
+And the card written by `--svg`, opened in Chrome and scaled to half size:
+
+<p align="center"><img src="assets/card-from-sample.png" alt="Card generated from the sample repository" width="320"></p>
+
 ## What it shows
 
 - Commits and active days, authors

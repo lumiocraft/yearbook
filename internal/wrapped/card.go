@@ -6,51 +6,133 @@ import (
 	"strings"
 )
 
-// SVG renders a 1080x1920 portrait story card: dark, glowing, no external fonts or images.
-func SVG(s Stats) string {
-	esc := html.EscapeString
-	var b strings.Builder
-	w := func(f string, a ...any) { fmt.Fprintf(&b, f, a...) }
-	w(`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920" role="img" aria-label="Git wrapped %d for %s">`+"\n", s.Year, esc(s.Repo))
-	w(`<defs><radialGradient id="g1" cx="20%%" cy="10%%" r="80%%"><stop offset="0" stop-color="#7c4dff" stop-opacity=".55"/><stop offset="1" stop-color="#7c4dff" stop-opacity="0"/></radialGradient>`)
-	w(`<radialGradient id="g2" cx="90%%" cy="80%%" r="70%%"><stop offset="0" stop-color="#00e5ff" stop-opacity=".4"/><stop offset="1" stop-color="#00e5ff" stop-opacity="0"/></radialGradient>`)
-	w(`<linearGradient id="bar" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7c4dff"/><stop offset="1" stop-color="#ff2dd2"/></linearGradient>`)
-	w(`<filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>` + "\n")
-	w(`<rect width="1080" height="1920" fill="#07050f"/><rect width="1080" height="1920" fill="url(#g1)"/><rect width="1080" height="1920" fill="url(#g2)"/>` + "\n")
-	f := `font-family="Segoe UI, Helvetica, Arial, sans-serif"`
-	w(`<text x="90" y="170" fill="#b388ff" font-size="44" letter-spacing="8" %s>GIT WRAPPED %d</text>`+"\n", f, s.Year)
-	w(`<text x="90" y="240" fill="#ffffff" font-size="56" font-weight="700" %s>%s</text>`+"\n", f, esc(trunc(s.Repo, 24)))
-	w(`<text x="90" y="520" fill="#ffffff" font-size="260" font-weight="800" filter="url(#glow)" %s>%d</text>`+"\n", f, s.Commits)
-	w(`<text x="90" y="580" fill="#9aa0c8" font-size="46" %s>commits on %d days</text>`+"\n", f, s.ActiveDays)
-	w(`<text x="90" y="760" fill="#00e5ff" font-size="40" letter-spacing="6" %s>YOU WERE A</text>`+"\n", f)
-	w(`<text x="90" y="860" fill="#ffd166" font-size="104" font-weight="800" filter="url(#glow)" %s>%s</text>`+"\n", f, esc(s.Persona))
-	w(`<text x="90" y="920" fill="#9aa0c8" font-size="36" %s>%s</text>`+"\n", f, esc(s.PersonaWhy))
-	// hour bars
+// Card size: 1080x1920, the 9:16 story format.
+const (
+	CardW = 1080
+	CardH = 1920
+)
+
+type run struct {
+	Text string
+	Col  string // #rrggbb
+	Bold bool
+}
+
+type textOp struct {
+	X, Y    int
+	Size    float64
+	Bold    bool
+	Spacing float64
+	Glow    bool
+	Runs    []run
+}
+
+type barOp struct {
+	X, Y, W, H int
+	Alpha      float64
+}
+
+// layout is the drawing plan shared by the SVG and PNG renderers.
+type layout struct {
+	T     Theme
+	Texts []textOp
+	Bars  []barOp
+	Label string
+}
+
+func buildLayout(s Stats, t Theme) layout {
+	l := layout{T: t, Label: fmt.Sprintf("Git wrapped %d for %s", s.Year, s.Repo)}
+	add := func(x, y int, size float64, bold bool, sp float64, glow bool, runs ...run) {
+		l.Texts = append(l.Texts, textOp{X: x, Y: y, Size: size, Bold: bold, Spacing: sp, Glow: glow && t.GlowText, Runs: runs})
+	}
+	c := Hex
+	add(90, 170, 44, false, 8, false, run{Text: fmt.Sprintf("GIT WRAPPED %d", s.Year), Col: c(t.Title)})
+	add(90, 240, 56, true, 0, false, run{Text: trunc(s.Repo, 24), Col: c(t.Text)})
+	add(90, 520, 260, true, 0, true, run{Text: fmt.Sprint(s.Commits), Col: c(t.Text)})
+	sub := fmt.Sprintf("commits on %d days", s.ActiveDays)
+	add(90, 580, 46, false, 0, false, run{Text: sub, Col: c(t.Muted)})
+	add(90, 760, 40, false, 6, false, run{Text: "YOU WERE A", Col: c(t.Accent)})
+	psize := 104.0
+	for psize > 56 && measure(s.Persona, psize, true, 0) > 900 {
+		psize -= 4
+	}
+	add(90, 860, psize, true, 0, true, run{Text: s.Persona, Col: c(t.Gold)})
+	why := s.PersonaWhy
+	wsize := 36.0
+	for wsize > 24 && measure(why, wsize, false, 0) > 900 {
+		wsize -= 2
+	}
+	add(90, 920, wsize, false, 0, false, run{Text: why, Col: c(t.Muted)})
+	add(90, 1060, 34, false, 4, false, run{Text: "WHEN YOU SHIP", Col: c(t.Muted)})
 	max := 1
 	for _, v := range s.Hour {
 		if v > max {
 			max = v
 		}
 	}
-	w(`<text x="90" y="1060" fill="#9aa0c8" font-size="34" letter-spacing="4" %s>WHEN YOU SHIP</text>`+"\n", f)
 	for h := 0; h < 24; h++ {
 		bh := 6 + s.Hour[h]*220/max
-		w(`<rect x="%d" y="%d" width="28" height="%d" rx="6" fill="url(#bar)" opacity="%.2f"/>`+"\n", 90+h*40, 1330-bh, bh, 0.35+0.65*float64(s.Hour[h])/float64(max))
+		l.Bars = append(l.Bars, barOp{X: 90 + h*40, Y: 1330 - bh, W: 28, H: bh, Alpha: 0.35 + 0.65*float64(s.Hour[h])/float64(max)})
 	}
-	w(`<text x="90" y="1375" fill="#6b6f98" font-size="26" %s>00h</text><text x="530" y="1375" fill="#6b6f98" font-size="26" %s>12h</text><text x="960" y="1375" fill="#6b6f98" font-size="26" %s>23h</text>`+"\n", f, f, f)
+	add(90, 1375, 26, false, 0, false, run{Text: "00h", Col: c(t.Faint)})
+	add(530, 1375, 26, false, 0, false, run{Text: "12h", Col: c(t.Faint)})
+	add(960, 1375, 26, false, 0, false, run{Text: "23h", Col: c(t.Faint)})
 	ph, _ := s.PeakHour()
-	w(`<text x="90" y="1480" fill="#ffffff" font-size="44" %s>Longest streak: <tspan fill="#ff2dd2" font-weight="700">%d days</tspan></text>`+"\n", f, s.LongestStreak)
-	w(`<text x="90" y="1550" fill="#ffffff" font-size="44" %s>Busiest day: <tspan fill="#00e5ff" font-weight="700">%s</tspan></text>`+"\n", f, esc(s.PeakWeekday()+"s, peak "+fmt.Sprintf("%02d:00", ph)))
-	w(`<text x="90" y="1620" fill="#ffffff" font-size="44" %s>Lines: <tspan fill="#7aff9c">+%d</tspan> <tspan fill="#ff5a6e">-%d</tspan></text>`+"\n", f, s.Added, s.Deleted)
+	add(90, 1480, 44, false, 0, false, run{Text: "Longest streak: ", Col: c(t.Text)}, run{Text: fmt.Sprintf("%d days", s.LongestStreak), Col: c(t.Accent2), Bold: true})
+	add(90, 1550, 44, false, 0, false, run{Text: "Busiest day: ", Col: c(t.Text)}, run{Text: fmt.Sprintf("%ss, peak %02d:00", s.PeakWeekday(), ph), Col: c(t.Accent), Bold: true})
+	add(90, 1620, 44, false, 0, false, run{Text: "Lines: ", Col: c(t.Text)}, run{Text: fmt.Sprintf("+%d ", s.Added), Col: c(t.Plus)}, run{Text: fmt.Sprintf("-%d", s.Deleted), Col: c(t.Minus)})
 	if len(s.TopExt) > 0 {
 		var ex []string
 		for _, e := range s.TopExt[:min(3, len(s.TopExt))] {
 			ex = append(ex, e.Name)
 		}
-		w(`<text x="90" y="1690" fill="#ffffff" font-size="44" %s>Top types: <tspan fill="#ffd166" font-weight="700">%s</tspan></text>`+"\n", f, esc(strings.Join(ex, "  ")))
+		add(90, 1690, 44, false, 0, false, run{Text: "Top types: ", Col: c(t.Text)}, run{Text: strings.Join(ex, "  "), Col: c(t.Gold), Bold: true})
 	}
-	w(`<text x="90" y="1840" fill="#4b4f78" font-size="30" %s>made locally with Lumio GitWrapped. No upload.</text>`+"\n", f)
-	w(`</svg>` + "\n")
+	add(90, 1840, 30, false, 0, false, run{Text: "made locally with Lumio GitWrapped. No upload.", Col: c(t.Faint)})
+	return l
+}
+
+// SVG renders the 1080x1920 portrait story card with no external fonts or images.
+func SVG(s Stats, t Theme) string {
+	l := buildLayout(s, t)
+	esc := html.EscapeString
+	var b strings.Builder
+	w := func(f string, a ...any) { fmt.Fprintf(&b, f, a...) }
+	w(`<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" role="img" aria-label="%s">`+"\n", CardW, CardH, CardW, CardH, esc(l.Label))
+	w(`<defs><radialGradient id="g1" cx="20%%" cy="10%%" r="80%%"><stop offset="0" stop-color="%s" stop-opacity=".55"/><stop offset="1" stop-color="%s" stop-opacity="0"/></radialGradient>`, Hex(t.Glow1), Hex(t.Glow1))
+	w(`<radialGradient id="g2" cx="90%%" cy="80%%" r="70%%"><stop offset="0" stop-color="%s" stop-opacity=".4"/><stop offset="1" stop-color="%s" stop-opacity="0"/></radialGradient>`, Hex(t.Glow2), Hex(t.Glow2))
+	w(`<linearGradient id="bar" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="%s"/><stop offset="1" stop-color="%s"/></linearGradient>`, Hex(t.BarBottom), Hex(t.BarTop))
+	w(`<filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>` + "\n")
+	w(`<rect width="%d" height="%d" fill="%s"/><rect width="%d" height="%d" fill="url(#g1)"/><rect width="%d" height="%d" fill="url(#g2)"/>`+"\n", CardW, CardH, Hex(t.BG), CardW, CardH, CardW, CardH)
+	for _, bo := range l.Bars {
+		w(`<rect x="%d" y="%d" width="%d" height="%d" rx="6" fill="url(#bar)" opacity="%.2f"/>`+"\n", bo.X, bo.Y, bo.W, bo.H, bo.Alpha)
+	}
+	for _, o := range l.Texts {
+		attrs := fmt.Sprintf(`x="%d" y="%d" font-size="%g" font-family="Segoe UI, Helvetica, Arial, sans-serif"`, o.X, o.Y, o.Size)
+		if o.Spacing != 0 {
+			attrs += fmt.Sprintf(` letter-spacing="%g"`, o.Spacing)
+		}
+		if o.Bold {
+			attrs += ` font-weight="700"`
+		}
+		if o.Glow {
+			attrs += ` filter="url(#glow)"`
+		}
+		if len(o.Runs) == 1 {
+			w(`<text %s fill="%s">%s</text>`+"\n", attrs, o.Runs[0].Col, esc(o.Runs[0].Text))
+			continue
+		}
+		w(`<text %s fill="%s">`, attrs, o.Runs[0].Col)
+		for _, r := range o.Runs {
+			if r.Bold {
+				w(`<tspan fill="%s" font-weight="700">%s</tspan>`, r.Col, esc(r.Text))
+			} else {
+				w(`<tspan fill="%s">%s</tspan>`, r.Col, esc(r.Text))
+			}
+		}
+		w("</text>\n")
+	}
+	w("</svg>\n")
 	return b.String()
 }
 

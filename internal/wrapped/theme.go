@@ -69,7 +69,7 @@ func Badge(s Stats, t Theme) string {
 		x = strings.ReplaceAll(x, "_", "__")
 		return strings.ReplaceAll(x, " ", "%20")
 	}
-	label := fmt.Sprintf("Git Wrapped %d", s.Year)
+	label := fmt.Sprintf("Yearbook %d", s.Year)
 	msg := fmt.Sprintf("%s | %d commits | %d day streak", s.Persona, s.Commits, s.LongestStreak)
 	msg = strings.ReplaceAll(enc(msg), "|", "%7C")
 	return fmt.Sprintf("![%s](https://img.shields.io/badge/%s-%s-%s)", label, enc(label), msg, strings.TrimPrefix(Hex(t.Accent2), "#"))

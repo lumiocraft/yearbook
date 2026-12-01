@@ -12,7 +12,7 @@ import (
 	"github.com/lumiocraft/lumio-yearbook/internal/wrapped"
 )
 
-var version = "1.1.1"
+var version = "1.2.0"
 
 func main() {
 	var (

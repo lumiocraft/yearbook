@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+
+Renamed from gitwrapped to yearbook. No behavior changes.
+
 ## 1.1.1
 
 Colors only. Cards are flat solid colors on a warm charcoal (or cream) base with one amber, orange or green accent chosen for readability on that base.

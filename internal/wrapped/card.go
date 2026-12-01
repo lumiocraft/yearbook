@@ -40,7 +40,7 @@ type layout struct {
 }
 
 func buildLayout(s Stats, t Theme) layout {
-	l := layout{T: t, Label: fmt.Sprintf("Git wrapped %d for %s", s.Year, s.Repo)}
+	l := layout{T: t, Label: fmt.Sprintf("Yearbook %d for %s", s.Year, s.Repo)}
 	add := func(x, y int, size float64, bold bool, sp float64, runs ...run) {
 		l.Texts = append(l.Texts, textOp{X: x, Y: y, Size: size, Bold: bold, Spacing: sp, Runs: runs})
 	}
@@ -140,7 +140,7 @@ func trunc(s string, n int) string {
 func Text(s Stats) string {
 	ph, pn := s.PeakHour()
 	var b strings.Builder
-	fmt.Fprintf(&b, "Git Wrapped %d - %s\n", s.Year, s.Repo)
+	fmt.Fprintf(&b, "Yearbook %d - %s\n", s.Year, s.Repo)
 	fmt.Fprintf(&b, "Commits: %d on %d days (%d author(s))\n", s.Commits, s.ActiveDays, s.Authors)
 	fmt.Fprintf(&b, "Persona: %s (%s)\n", s.Persona, s.PersonaWhy)
 	fmt.Fprintf(&b, "Longest streak: %d days (ended %s)\n", s.LongestStreak, s.StreakEnd)

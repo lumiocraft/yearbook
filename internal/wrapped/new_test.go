@@ -14,7 +14,7 @@ func TestThemes(t *testing.T) {
 	if len(ThemeNames()) != 3 {
 		t.Fatal(ThemeNames())
 	}
-	if _, err := GetTheme("nope"); err == nil || !strings.Contains(err.Error(), "neon") {
+	if _, err := GetTheme("nope"); err == nil || !strings.Contains(err.Error(), "ember") {
 		t.Fatalf("unknown theme must list the choices: %v", err)
 	}
 	for _, n := range ThemeNames() {
@@ -76,7 +76,7 @@ func TestPNGDrawsTextAndBars(t *testing.T) {
 func TestLongPersonaTextFits(t *testing.T) {
 	s := Compute(commits(), 2026, "x")
 	s.Persona = "Weekend Warrior"
-	l := buildLayout(s, themes["neon"])
+	l := buildLayout(s, themes["ember"])
 	for _, o := range l.Texts {
 		if o.Runs[0].Text == s.Persona && measure(s.Persona, o.Size, true, 0) > 900 {
 			t.Fatal("persona wider than the card")
@@ -86,7 +86,7 @@ func TestLongPersonaTextFits(t *testing.T) {
 
 func TestBadge(t *testing.T) {
 	s := Compute(commits(), 2026, "r")
-	b := Badge(s, themes["neon"])
+	b := Badge(s, themes["ember"])
 	if !strings.HasPrefix(b, "![Git Wrapped 2026](https://img.shields.io/badge/Git%20Wrapped%202026-") || strings.Contains(b, " ") && !strings.Contains(b[:20], " ") {
 		t.Fatal(b)
 	}

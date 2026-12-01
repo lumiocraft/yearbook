@@ -10,29 +10,29 @@ import (
 // Theme holds every colour a card uses, so the SVG and PNG renderers stay identical.
 type Theme struct {
 	Name                      string
-	BG, Glow1, Glow2          color.RGBA
+	BG                        color.RGBA
 	Title, Text, Muted, Faint color.RGBA
 	Accent, Accent2, Gold     color.RGBA
-	BarTop, BarBottom         color.RGBA
+	Bar                       color.RGBA
 	Plus, Minus               color.RGBA
-	GlowText                  bool
 }
 
 func rgb(h uint32) color.RGBA { return color.RGBA{uint8(h >> 16), uint8(h >> 8), uint8(h), 255} }
 
+// Every colour is a flat solid. Hues stay in the warm half of the wheel (red, orange, amber, green).
 var themes = map[string]Theme{
-	"neon": {Name: "neon", BG: rgb(0x07050f), Glow1: rgb(0x7c4dff), Glow2: rgb(0x00e5ff),
-		Title: rgb(0xb388ff), Text: rgb(0xffffff), Muted: rgb(0x9aa0c8), Faint: rgb(0x4b4f78),
-		Accent: rgb(0x00e5ff), Accent2: rgb(0xff2dd2), Gold: rgb(0xffd166),
-		BarTop: rgb(0xff2dd2), BarBottom: rgb(0x7c4dff), Plus: rgb(0x7aff9c), Minus: rgb(0xff5a6e), GlowText: true},
-	"sunset": {Name: "sunset", BG: rgb(0x1a0b14), Glow1: rgb(0xff6b3d), Glow2: rgb(0xff2e7e),
-		Title: rgb(0xffb199), Text: rgb(0xfff4ec), Muted: rgb(0xd9a7a0), Faint: rgb(0x8a5a62),
-		Accent: rgb(0xffc857), Accent2: rgb(0xff7a59), Gold: rgb(0xffd98e),
-		BarTop: rgb(0xffc857), BarBottom: rgb(0xff2e7e), Plus: rgb(0xb8f2a0), Minus: rgb(0xff8a8a), GlowText: true},
-	"paper": {Name: "paper", BG: rgb(0xf7f3ea), Glow1: rgb(0xd9c9ff), Glow2: rgb(0xbfeee6),
-		Title: rgb(0x5b3fd1), Text: rgb(0x16141f), Muted: rgb(0x5c586b), Faint: rgb(0x8c879b),
-		Accent: rgb(0x0a7f8f), Accent2: rgb(0xb3237f), Gold: rgb(0xb36b00),
-		BarTop: rgb(0x5b3fd1), BarBottom: rgb(0x0a7f8f), Plus: rgb(0x1a7f3c), Minus: rgb(0xc1293b), GlowText: false},
+	"ember": {Name: "ember", BG: rgb(0x1c1917),
+		Title: rgb(0xfbbf24), Text: rgb(0xfff7ed), Muted: rgb(0xb8a99a), Faint: rgb(0x6b5e53),
+		Accent: rgb(0xf59e0b), Accent2: rgb(0xfb923c), Gold: rgb(0xfcd34d),
+		Bar: rgb(0xf59e0b), Plus: rgb(0x86d17a), Minus: rgb(0xf87171)},
+	"sunset": {Name: "sunset", BG: rgb(0x1f1410),
+		Title: rgb(0xffb27a), Text: rgb(0xfff4ec), Muted: rgb(0xd4a898), Faint: rgb(0x85604f),
+		Accent: rgb(0xffc857), Accent2: rgb(0xff7a3d), Gold: rgb(0xffd98e),
+		Bar: rgb(0xff7a3d), Plus: rgb(0xb8f2a0), Minus: rgb(0xff8a8a)},
+	"paper": {Name: "paper", BG: rgb(0xf7f3ea),
+		Title: rgb(0xb45309), Text: rgb(0x1c1917), Muted: rgb(0x5c5349), Faint: rgb(0x8c8378),
+		Accent: rgb(0x15803d), Accent2: rgb(0xc2410c), Gold: rgb(0xb36b00),
+		Bar: rgb(0xb45309), Plus: rgb(0x15803d), Minus: rgb(0xb91c1c)},
 }
 
 // ThemeNames lists the built-in themes, sorted.
@@ -47,7 +47,11 @@ func ThemeNames() []string {
 
 // GetTheme looks a theme up by name.
 func GetTheme(name string) (Theme, error) {
-	t, ok := themes[strings.ToLower(name)]
+	n := strings.ToLower(name)
+	if n == "neon" { // 1.1.0 default name, kept so old command lines still work
+		n = "ember"
+	}
+	t, ok := themes[n]
 	if !ok {
 		return Theme{}, fmt.Errorf("unknown theme %q (choose: %s)", name, strings.Join(ThemeNames(), ", "))
 	}

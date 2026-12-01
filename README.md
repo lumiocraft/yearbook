@@ -25,7 +25,7 @@ Run on three generated sample repositories (550 commits, made at varied hours, f
 
 ![Terminal output](assets/output.png)
 
-The card written by `--png`, in the three themes (`neon` default, `sunset`, `paper`):
+The card written by `--png`, in the three themes (`ember` default, `sunset`, `paper`):
 
 ![The three card themes](assets/themes.png)
 
@@ -45,7 +45,7 @@ The card written by `--png`, in the three themes (`neon` default, `sunset`, `pap
 | `--author TEXT` | Only commits whose author name or email contains TEXT |
 | `--png FILE` | Write the 1080x1920 card as PNG |
 | `--svg FILE` | Write the card as SVG |
-| `--theme NAME` | `neon` (default), `sunset` or `paper` |
+| `--theme NAME` | `ember` (default), `sunset` or `paper` |
 | `--badge` | Print a Markdown shields.io badge with your persona, commits and streak |
 | `--json` | Print JSON instead of text |
 | `--version` | Print the version |

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.1
+
+Colors only. Cards are flat solid colors on a warm charcoal (or cream) base with one amber, orange or green accent chosen for readability on that base.
+
+- The glow, gradient and blur effects are gone from the PNG and SVG renderers: no radial background glows, no gradient bars, no blurred glow text. Bars are solid, their strength is a solid mix of the bar color into the background.
+- The `neon` theme (purple and cyan) is now `ember` (amber on charcoal). `--theme neon` still works and maps to `ember`. `sunset` is orange on warm brown. `paper` is amber and green on cream.
+- The badge color follows the theme accent (orange instead of magenta).
+- README screenshots are re-recorded from the new build on freshly generated sample repositories (550 commits, 234 active days), so the numbers differ from the old screenshots.
+
 ## 1.1.0
 
 - `--png FILE`: draws the card straight to a PNG (bundled Go font, no SVG conversion needed).

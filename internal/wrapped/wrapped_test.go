@@ -74,7 +74,7 @@ func TestPersonas(t *testing.T) {
 
 func TestSVGIsWellFormedAndEscaped(t *testing.T) {
 	s := Compute(commits(), 2026, `<script>&"x"`)
-	svg := SVG(s, themes["neon"])
+	svg := SVG(s, themes["ember"])
 	if strings.Contains(svg, "<script>") {
 		t.Fatal("repo name must be escaped")
 	}
@@ -91,6 +91,6 @@ func TestSVGIsWellFormedAndEscaped(t *testing.T) {
 
 func TestEmptyHistoryDoesNotPanic(t *testing.T) {
 	s := Compute(nil, 2026, "e")
-	_ = SVG(s, themes["neon"])
+	_ = SVG(s, themes["ember"])
 	_ = Text(s)
 }

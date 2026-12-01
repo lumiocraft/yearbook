@@ -12,7 +12,7 @@ import (
 	"github.com/lumiocraft/lumio-gitwrapped/internal/wrapped"
 )
 
-var version = "1.1.0"
+var version = "1.1.1"
 
 func main() {
 	var (
@@ -20,7 +20,7 @@ func main() {
 		author = flag.String("author", "", "only commits whose author contains this text (name or email)")
 		svg    = flag.String("svg", "", "write the 1080x1920 story card to this .svg file")
 		pngOut = flag.String("png", "", "write the 1080x1920 story card to this .png file (no other tool needed)")
-		theme  = flag.String("theme", "neon", "card theme: "+strings.Join(wrapped.ThemeNames(), ", "))
+		theme  = flag.String("theme", "ember", "card theme: "+strings.Join(wrapped.ThemeNames(), ", "))
 		badge  = flag.Bool("badge", false, "also print a Markdown badge for your README")
 		asJSON = flag.Bool("json", false, "print JSON instead of text")
 		ver    = flag.Bool("version", false, "print the version")

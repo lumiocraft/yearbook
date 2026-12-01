@@ -87,7 +87,7 @@ func buildLayout(s Stats, t Theme) layout {
 		}
 		add(90, 1690, 44, false, 0, run{Text: "Top types: ", Col: c(t.Text)}, run{Text: strings.Join(ex, "  "), Col: c(t.Gold), Bold: true})
 	}
-	add(90, 1840, 30, false, 0, run{Text: "made locally with Lumio GitWrapped. No upload.", Col: c(t.Faint)})
+	add(90, 1840, 30, false, 0, run{Text: "made locally with Lumio Yearbook. No upload.", Col: c(t.Faint)})
 	return l
 }
 

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/lumiocraft/lumio-yearbook/internal/wrapped"
+	"github.com/lumiocraft/yearbook/internal/wrapped"
 )
 
 var version = "1.2.0"

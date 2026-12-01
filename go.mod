@@ -1,4 +1,4 @@
-module github.com/lumiocraft/lumio-gitwrapped
+module github.com/lumiocraft/lumio-yearbook
 
 go 1.22.0
 

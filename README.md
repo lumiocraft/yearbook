@@ -2,19 +2,19 @@
 
 # Lumio GitWrapped
 
-[![CI](https://github.com/lumiocraft/lumio-gitwrapped/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-gitwrapped/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-gitwrapped?color=555555)](https://github.com/lumiocraft/lumio-gitwrapped/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f.svg)](LICENSE)
+[![CI](https://github.com/lumiocraft/lumio-yearbook/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-yearbook/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-yearbook?color=555555)](https://github.com/lumiocraft/lumio-yearbook/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f.svg)](LICENSE)
 
 Your year in code, as a shareable story card. Reads your local git history, shows your persona (Night Owl? Early Bird?), your longest streak, when you ship and what you touch most. Scan one repo or a whole folder of them. Writes a ready-to-post PNG directly, in three themes. Offline: nothing is uploaded, no account, no token. Windows, macOS, Linux. Free and open source (MIT).
 
 ## Install and use
 
-Download the ZIP for your system from [Releases](https://github.com/lumiocraft/lumio-gitwrapped/releases/latest), unzip, and run it (needs `git` on your PATH). Or build it: `go install github.com/lumiocraft/lumio-gitwrapped@latest`.
+Download the ZIP for your system from [Releases](https://github.com/lumiocraft/lumio-yearbook/releases/latest), unzip, and run it (needs `git` on your PATH). Or build it: `go install github.com/lumiocraft/lumio-yearbook@latest`.
 
 ```
-lumio-gitwrapped --year 2026 --png wrapped.png                 # current folder
-lumio-gitwrapped --year 2026 --png wrapped.png ~/code          # every repo under ~/code
-lumio-gitwrapped --theme sunset --author "Alex" --png me.png ~/code ~/work
-lumio-gitwrapped --badge                                       # Markdown badge for your README
+lumio-yearbook --year 2026 --png wrapped.png                 # current folder
+lumio-yearbook --year 2026 --png wrapped.png ~/code          # every repo under ~/code
+lumio-yearbook --theme sunset --author "Alex" --png me.png ~/code ~/work
+lumio-yearbook --badge                                       # Markdown badge for your README
 ```
 
 The card is 1080x1920 (story size, 9:16). The PNG is drawn by the program itself with a bundled font, so there is no SVG converter or browser step. `--svg` still writes the same card as an SVG.

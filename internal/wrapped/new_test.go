@@ -87,7 +87,7 @@ func TestLongPersonaTextFits(t *testing.T) {
 func TestBadge(t *testing.T) {
 	s := Compute(commits(), 2026, "r")
 	b := Badge(s, themes["ember"])
-	if !strings.HasPrefix(b, "![Git Wrapped 2026](https://img.shields.io/badge/Git%20Wrapped%202026-") || strings.Contains(b, " ") && !strings.Contains(b[:20], " ") {
+	if !strings.HasPrefix(b, "![Yearbook 2026](https://img.shields.io/badge/Yearbook%202026-") || strings.Contains(b, " ") && !strings.Contains(b[:20], " ") {
 		t.Fatal(b)
 	}
 	if strings.Contains(b[strings.Index(b, "(")+1:], " ") {

@@ -21,11 +21,11 @@ func rgb(h uint32) color.RGBA { return color.RGBA{uint8(h >> 16), uint8(h >> 8),
 
 // Every colour is a flat solid. Hues stay in the warm half of the wheel (red, orange, amber, green).
 var themes = map[string]Theme{
-	"ember": {Name: "ember", BG: rgb(0x1c1917),
+	"ember": {Name: "ember", BG: rgb(0x141210),
 		Title: rgb(0xfbbf24), Text: rgb(0xfff7ed), Muted: rgb(0xb8a99a), Faint: rgb(0x6b5e53),
 		Accent: rgb(0xf59e0b), Accent2: rgb(0xfb923c), Gold: rgb(0xfcd34d),
 		Bar: rgb(0xf59e0b), Plus: rgb(0x86d17a), Minus: rgb(0xf87171)},
-	"sunset": {Name: "sunset", BG: rgb(0x1f1410),
+	"sunset": {Name: "sunset", BG: rgb(0x141210),
 		Title: rgb(0xffb27a), Text: rgb(0xfff4ec), Muted: rgb(0xd4a898), Faint: rgb(0x85604f),
 		Accent: rgb(0xffc857), Accent2: rgb(0xff7a3d), Gold: rgb(0xffd98e),
 		Bar: rgb(0xff7a3d), Plus: rgb(0xb8f2a0), Minus: rgb(0xff8a8a)},

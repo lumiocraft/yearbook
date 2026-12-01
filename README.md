@@ -2,7 +2,7 @@
 
 # Lumio GitWrapped
 
-[![CI](https://github.com/lumiocraft/lumio-gitwrapped/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-gitwrapped/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-gitwrapped)](https://github.com/lumiocraft/lumio-gitwrapped/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/lumiocraft/lumio-gitwrapped/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-gitwrapped/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-gitwrapped?color=555555)](https://github.com/lumiocraft/lumio-gitwrapped/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f.svg)](LICENSE)
 
 Your year in code, as a shareable story card. Reads your local git history, shows your persona (Night Owl? Early Bird?), your longest streak, when you ship and what you touch most. Scan one repo or a whole folder of them. Writes a ready-to-post PNG directly, in three themes. Offline: nothing is uploaded, no account, no token. Windows, macOS, Linux. Free and open source (MIT).
 

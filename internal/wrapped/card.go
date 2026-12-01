@@ -45,7 +45,7 @@ func buildLayout(s Stats, t Theme) layout {
 		l.Texts = append(l.Texts, textOp{X: x, Y: y, Size: size, Bold: bold, Spacing: sp, Runs: runs})
 	}
 	c := Hex
-	add(90, 170, 44, false, 8, run{Text: fmt.Sprintf("GIT WRAPPED %d", s.Year), Col: c(t.Title)})
+	add(90, 170, 44, false, 8, run{Text: fmt.Sprintf("YEARBOOK %d", s.Year), Col: c(t.Title)})
 	add(90, 240, 56, true, 0, run{Text: trunc(s.Repo, 24), Col: c(t.Text)})
 	add(90, 520, 260, true, 0, run{Text: fmt.Sprint(s.Commits), Col: c(t.Text)})
 	sub := fmt.Sprintf("commits on %d days", s.ActiveDays)

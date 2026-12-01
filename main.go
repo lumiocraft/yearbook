@@ -36,12 +36,12 @@ func main() {
 	}
 	th, err := wrapped.GetTheme(*theme)
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "lumio-yearbook:", err)
+		fmt.Fprintln(os.Stderr, "yearbook:", err)
 		os.Exit(2)
 	}
 	cs, repo, repos, err := wrapped.ReadMany(dirs, *year, *author)
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "lumio-yearbook:", err)
+		fmt.Fprintln(os.Stderr, "yearbook:", err)
 		os.Exit(1)
 	}
 	s := wrapped.Compute(cs, *year, repo)
@@ -67,14 +67,14 @@ func main() {
 			}
 		}
 		if err != nil {
-			fmt.Fprintln(os.Stderr, "lumio-yearbook:", err)
+			fmt.Fprintln(os.Stderr, "yearbook:", err)
 			os.Exit(1)
 		}
 		fmt.Fprintln(os.Stderr, "card written to", *pngOut)
 	}
 	if *svg != "" {
 		if err := os.WriteFile(*svg, []byte(wrapped.SVG(s, th)), 0o644); err != nil {
-			fmt.Fprintln(os.Stderr, "lumio-yearbook:", err)
+			fmt.Fprintln(os.Stderr, "yearbook:", err)
 			os.Exit(1)
 		}
 		fmt.Fprintln(os.Stderr, "card written to", *svg)

@@ -1,4 +1,4 @@
-// Lumio Yearbook: a "year in code" card from your local git history. Offline, no upload.
+// Yearbook: a "year in code" card from your local git history. Offline, no upload.
 package main
 
 import (
@@ -27,7 +27,7 @@ func main() {
 	)
 	flag.Parse()
 	if *ver {
-		fmt.Println("Lumio Yearbook", version)
+		fmt.Println("Yearbook", version)
 		return
 	}
 	dirs := flag.Args()

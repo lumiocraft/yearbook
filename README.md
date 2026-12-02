@@ -1,6 +1,6 @@
-<p align="center"><img src="assets/card.png" alt="Example Lumio Yearbook story card" width="320"></p>
+<p align="center"><img src="assets/card.png" alt="Example Yearbook story card" width="320"></p>
 
-# Lumio Yearbook
+# Yearbook
 
 [![CI](https://github.com/lumiocraft/yearbook/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/yearbook/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/yearbook?color=555555)](https://github.com/lumiocraft/yearbook/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f.svg)](LICENSE)
 

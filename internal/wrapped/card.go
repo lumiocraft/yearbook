@@ -48,7 +48,7 @@ func buildLayout(s Stats, t Theme) layout {
 	add(90, 170, 44, false, 8, run{Text: fmt.Sprintf("YEARBOOK %d", s.Year), Col: c(t.Title)})
 	add(90, 240, 56, true, 0, run{Text: trunc(s.Repo, 24), Col: c(t.Text)})
 	add(90, 520, 260, true, 0, run{Text: fmt.Sprint(s.Commits), Col: c(t.Text)})
-	sub := fmt.Sprintf("commits on %d days", s.ActiveDays)
+	sub := fmt.Sprintf("commits on %d %s", s.ActiveDays, plural(s.ActiveDays, "day", "days"))
 	add(90, 580, 46, false, 0, run{Text: sub, Col: c(t.Muted)})
 	add(90, 760, 40, false, 6, run{Text: "YOU WERE A", Col: c(t.Accent)})
 	psize := 104.0
@@ -77,8 +77,8 @@ func buildLayout(s Stats, t Theme) layout {
 	add(530, 1375, 26, false, 0, run{Text: "12h", Col: c(t.Faint)})
 	add(960, 1375, 26, false, 0, run{Text: "23h", Col: c(t.Faint)})
 	ph, _ := s.PeakHour()
-	add(90, 1480, 44, false, 0, run{Text: "Longest streak: ", Col: c(t.Text)}, run{Text: fmt.Sprintf("%d days", s.LongestStreak), Col: c(t.Accent2), Bold: true})
-	add(90, 1550, 44, false, 0, run{Text: "Busiest day: ", Col: c(t.Text)}, run{Text: fmt.Sprintf("%ss, peak %02d:00", s.PeakWeekday(), ph), Col: c(t.Accent), Bold: true})
+	add(90, 1480, 44, false, 0, run{Text: "Longest streak: ", Col: c(t.Text)}, run{Text: fmt.Sprintf("%d %s", s.LongestStreak, plural(s.LongestStreak, "day", "days")), Col: c(t.Accent2), Bold: true})
+	add(90, 1550, 44, false, 0, run{Text: "Busiest weekday: ", Col: c(t.Text)}, run{Text: fmt.Sprintf("%ss, peak %02d:00", s.PeakWeekday(), ph), Col: c(t.Accent), Bold: true})
 	add(90, 1620, 44, false, 0, run{Text: "Lines: ", Col: c(t.Text)}, run{Text: fmt.Sprintf("+%d ", s.Added), Col: c(t.Plus)}, run{Text: fmt.Sprintf("-%d", s.Deleted), Col: c(t.Minus)})
 	if len(s.TopExt) > 0 {
 		var ex []string
@@ -87,7 +87,7 @@ func buildLayout(s Stats, t Theme) layout {
 		}
 		add(90, 1690, 44, false, 0, run{Text: "Top types: ", Col: c(t.Text)}, run{Text: strings.Join(ex, "  "), Col: c(t.Gold), Bold: true})
 	}
-	add(90, 1840, 30, false, 0, run{Text: "made locally with Lumio Yearbook. No upload.", Col: c(t.Faint)})
+	add(90, 1840, 30, false, 0, run{Text: "made locally with Yearbook. No upload.", Col: c(t.Faint)})
 	return l
 }
 
@@ -141,10 +141,16 @@ func Text(s Stats) string {
 	ph, pn := s.PeakHour()
 	var b strings.Builder
 	fmt.Fprintf(&b, "Yearbook %d - %s\n", s.Year, s.Repo)
-	fmt.Fprintf(&b, "Commits: %d on %d days (%d author(s))\n", s.Commits, s.ActiveDays, s.Authors)
+	fmt.Fprintf(&b, "Commits: %d on %d %s (%d %s)\n", s.Commits, s.ActiveDays, plural(s.ActiveDays, "day", "days"), s.Authors, plural(s.Authors, "author", "authors"))
 	fmt.Fprintf(&b, "Persona: %s (%s)\n", s.Persona, s.PersonaWhy)
-	fmt.Fprintf(&b, "Longest streak: %d days (ended %s)\n", s.LongestStreak, s.StreakEnd)
-	fmt.Fprintf(&b, "Busiest day: %s with %d commits\n", s.BusiestDay, s.BusiestCount)
+	if s.StreakEnd != "" {
+		fmt.Fprintf(&b, "Longest streak: %d %s (ended %s)\n", s.LongestStreak, plural(s.LongestStreak, "day", "days"), s.StreakEnd)
+	} else {
+		fmt.Fprintf(&b, "Longest streak: %d %s\n", s.LongestStreak, plural(s.LongestStreak, "day", "days"))
+	}
+	if s.BusiestCount > 0 {
+		fmt.Fprintf(&b, "Busiest day: %s with %d %s\n", s.BusiestDay, s.BusiestCount, plural(s.BusiestCount, "commit", "commits"))
+	}
 	fmt.Fprintf(&b, "Busiest weekday: %s, peak hour %02d:00 (%d commits)\n", s.PeakWeekday(), ph, pn)
 	fmt.Fprintf(&b, "Lines: +%d -%d\n", s.Added, s.Deleted)
 	fmt.Fprintf(&b, "Top files:")
@@ -157,4 +163,11 @@ func Text(s Stats) string {
 	}
 	b.WriteString("\n")
 	return b.String()
+}
+
+func plural(n int, one, many string) string {
+	if n == 1 {
+		return one
+	}
+	return many
 }

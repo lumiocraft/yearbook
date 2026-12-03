@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.2.0
+## 1.2.0 - 2026-12-03
 
 Renamed from gitwrapped to yearbook. No behavior changes.
 
